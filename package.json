@@ -1,0 +1,54 @@
+{
+  "name": "figma-ds-json",
+  "version": "1.0.0",
+  "description": "Export selected Figma nodes to design-system-token-aware JSON for Claude Code UI work",
+  "license": "MIT",
+  "scripts": {
+    "build": "build-figma-plugin --typecheck --minify",
+    "watch": "build-figma-plugin --typecheck --watch"
+  },
+  "dependencies": {
+    "@create-figma-plugin/ui": "^4.0.1",
+    "@create-figma-plugin/utilities": "^4.0.1",
+    "preact": ">=10"
+  },
+  "devDependencies": {
+    "@create-figma-plugin/build": "^4.0.1",
+    "@create-figma-plugin/tsconfig": "^4.0.1",
+    "@figma/plugin-typings": "^1.100.0",
+    "typescript": "^5.4.0"
+  },
+  "figma-plugin": {
+    "editorType": [
+      "figma",
+      "dev"
+    ],
+    "id": "1651396634523726330",
+    "name": "DS JSON Export",
+    "main": "src/main.ts",
+    "ui": "src/ui.tsx",
+    "documentAccess": "dynamic-page",
+    "capabilities": [
+      "codegen"
+    ],
+    "codegenLanguages": [
+      {
+        "label": "JSON",
+        "value": "json"
+      }
+    ],
+    "codegenPreferences": [
+      {
+        "itemType": "action",
+        "propertyName": "save",
+        "label": "Save JSON to file…"
+      }
+    ],
+    "permissions": [],
+    "networkAccess": {
+      "allowedDomains": [
+        "none"
+      ]
+    }
+  }
+}
